@@ -15,7 +15,7 @@
 [![Web](https://img.shields.io/badge/Web-lm.occ.top-0ea5e9)](https://lm.occ.top)
 [![Docs](https://img.shields.io/badge/Docs-lm.occ.top%2Fdocs-6366f1)](https://lm.occ.top/docs/en)
 [![Bun](https://img.shields.io/badge/Bun-1.5.0-000?logo=bun)](https://bun.sh)
-[![License](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-22c55e)](./LICENSE)
 
 [Веб-детектор](https://lm.occ.top) · [Документация](https://lm.occ.top/docs/en) · [Быстрый старт](#быстрый-старт) · [Командная строка](https://lm.occ.top/docs/en/cli) · [SDK](https://lm.occ.top/docs/en/sdk) · [Как это работает](https://lm.occ.top/docs/en/principles)
 
@@ -24,8 +24,6 @@
 ---
 
 ## Введение
-
-Этот репозиторий — форк [Ikaleio/dubias](https://github.com/Ikaleio/dubias), развёрнутый на [lm.occ.top](https://lm.occ.top). Сайт работает без аналитики, телеметрии, ручного опроса и спонсорской рекламы.
 
 Провайдер может заявлять, что предоставляет доступ к одной модели, а на деле направлять запросы другой. Dubias просит модель назвать около 300 целых чисел от 1 до 355 — первых, которые придут в голову. Языковые модели выбирают числа неравномерно. У каждой модели есть устойчивые предпочтения — одни числа, диапазоны и последние цифры встречаются в её ответах чаще других. Dubias сравнивает этот числовой отпечаток с образцами из библиотеки и ранжирует модели по сходству.
 
@@ -69,7 +67,7 @@ SDK для всех четырёх языков позволяют оценив�
 ```sh
 npm install lmfpd-sdk                             # TypeScript (Node.js 22+ или Bun 1.5.0+)
 cargo add lmfpd                                   # Rust
-go get github.com/fyihang/dubias/sdk/go@latest    # Go 1.23+
+go get github.com/OCC-Top/dubias/sdk/go@latest    # Go 1.23+
 pip install lmfpd                                 # Python 3.10+
 ```
 
@@ -109,13 +107,13 @@ bun run sdk:check    # Проверить все четыре SDK на одни�
 | [SDK](https://lm.occ.top/docs/en/sdk) | Установка SDK для TypeScript, Rust, Go и Python, оценка ответов и проверка через API, кэширование справочных данных, API |
 | [Как это работает](https://lm.occ.top/docs/en/principles) | Задания и признаки, ранжирование, калибровка уверенности, проверка токенизатора |
 | [Развёртывание](https://lm.occ.top/docs/en/deployment) | Cloudflare Pages, GitHub Pages, Vercel, собственный прокси на Worker |
-| [Справочник](https://lm.occ.top/docs/en/reference/data) | Файлы данных и журнал изменений, API прокси |
-| [Разработка](https://lm.occ.top/docs/en/development) | Структура проекта, спецификация дизайна, сборка и выпуск |
+| [Справочник](https://lm.occ.top/docs/en/reference/data) | Файлы данных и архивы образцов, API прокси |
+| [Разработка](https://lm.occ.top/docs/en/development) | Структура проекта, проверки перед коммитом, выпуск |
 
 ## Благодарности
 
-Этот проект — форк [Ikaleio/dubias](https://github.com/Ikaleio/dubias). Спасибо [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) за идеи, которые легли в основу алгоритма, и за часть исходных данных.
+Спасибо [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) за идеи, которые легли в основу алгоритма, и за часть исходных данных.
 
 ## Лицензия
 
-Этот форк распространяется на условиях [MITNC-1.0](./LICENSE) (`LicenseRef-MITNC-1.0`). Исходное уведомление MIT из апстрима сохранено в [`LICENSE`](./LICENSE).
+Этот форк распространяется под лицензией [MITNC-1.0](./LICENSE) (`LicenseRef-MITNC-1.0`). Уведомление о лицензии MIT для оригинальной части [Ikaleio/dubias](https://github.com/Ikaleio/dubias) сохранено в [`LICENSE`](./LICENSE).

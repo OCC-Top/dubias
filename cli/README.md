@@ -45,6 +45,7 @@ Explicit flags override environment variables. Credentials do not appear in the 
 | `-m`, `--model` | Requested model. Accepts a comma-separated list or repeated flags for sequential multi-model detection. Reads `MODEL` if omitted. |
 | `--codex-cli` | Use independent local `codex exec` processes instead of an HTTP API. |
 | `--codex-cli-path` | Codex executable. Reads `CODEX_CLI`, defaults to `codex`, and implies `--codex-cli`. |
+| `--no-codex-strict-config` | Omit `--strict-config` when running `codex exec`. Requires `--codex-cli` or `--codex-cli-path`. |
 | `-k`, `--apikey` | API key. Reads `API_KEY` if omitted. |
 | `-b`, `--baseurl` | HTTP or HTTPS base URL, or the complete endpoint. Reads `BASE_URL` if omitted. |
 | `-a`, `--api` | `responses` (default), `chatcompletion`, `message`, or `gemini`. Any prefix works (for example `resp` or `chat`); `cc` also selects `chatcompletion`. |
@@ -77,9 +78,11 @@ Detection requests omit the optional output token limit for Responses and Chat C
 
 With `--codex-cli`, every challenge uses a fresh `codex exec --json` process in an empty temporary directory. The collector uses the existing Codex login, passes the prompt over stdin, disables web search, and applies `--effort` as `model_reasoning_effort`. API connection, service tier, streaming, image, and tokenizer flags are rejected in this mode.
 
+By default, `codex exec` runs with `--strict-config`. If it reports an unknown configuration field from Codex Desktop, add `--no-codex-strict-config` to your detection command. You can still use `-s` / `--strict` to require three complete replies.
+
 On Windows, `--codex-cli` requires an explicit path to the native `codex.exe`; npm `.cmd` shims and bare `codex` command resolution are not supported.
 
-The last `agent_message` is scored. Tool calls, unknown items, errors, nonzero exits, and incomplete turns are rejected. Relaxed mode trims excess integers after completion rather than stopping a stream at the requested count. The timeout covers the whole child process, including Codex's own connection retries. Reports identify `request.transport` as `codex-cli` and save the Codex thread ID as `transportSessionId`; an unobservable `responseModel` is not inferred. The original rollout is under `$CODEX_HOME/sessions/` (default `~/.codex/sessions/`). These results describe the Codex environment and should not be treated as controlled bare-API samples.
+The last `agent_message` is scored. Non-fatal warning items (`type: "error"` with `severity: "warning"`) are ignored; tool calls, unknown items, errors, nonzero exits, and incomplete turns are rejected. Relaxed mode trims excess integers after completion rather than stopping a stream at the requested count. The timeout covers the whole child process, including Codex's own connection retries. Reports identify `request.transport` as `codex-cli` and save the Codex thread ID as `transportSessionId`; an unobservable `responseModel` is not inferred. The original rollout is under `$CODEX_HOME/sessions/` (default `~/.codex/sessions/`). These results describe the Codex environment and should not be treated as controlled bare-API samples.
 
 ## Update notifications
 
@@ -195,7 +198,7 @@ In this repository, output defaults to `runs/`; elsewhere it defaults to `./fpd-
 
 An interrupted enrollment is validated during preview without applying it. Confirmed enrollment completes the prepared transaction before importing new samples. Unexpected changes outside that transaction are never overwritten.
 
-Reference JSONL contains one version-1 batch per line, with shared metadata and a `samples` array. Old row and collection-manifest formats are rejected. Enrollment rebuilds the chosen bank but does not silently retrain its detector; detection with that bank fails until the detector is retrained. Run `fpd retrain --data-dir DIR` after enrollment to fit and export a matching ranker and confidence calibration. Training and calibration run in a TypeScript worker with the bundled JavaScript numerical library. Node or Bun is sufficient. The command does not call a model API or use holdout data. Fitting runs in memory and keeps no training records or backup of the previous detector; it replaces `DIR/shared_detector.bin` only after nested calibration validation passes. Failed fitting or validation leaves the previous detector intact. The package's bundled bank stays read-only. See [Sampling and resuming](https://lm.occ.top/docs/en/cli/sampling) and [Enrollment and retraining](https://lm.occ.top/docs/en/cli/enroll) for the full workflow.
+Reference JSONL contains one version-1 batch per line, with shared metadata and a `samples` array. Old row and collection-manifest formats are rejected. Enrollment rebuilds the chosen bank but does not silently retrain its detector; detection with that bank fails until the detector is retrained. Run `fpd retrain --data-dir DIR` after enrollment to fit and export a matching ranker and confidence calibration. Training and calibration run in a TypeScript worker with the bundled JavaScript numerical library. Node or Bun is sufficient. The command does not call a model API or use holdout data. Fitting runs in memory and keeps no training records or backup of the previous detector; it replaces `DIR/shared_detector.bin` only after nested calibration validation passes. Failed fitting or validation leaves the previous detector intact. The package's bundled bank stays read-only. See [Sampling and resuming](https://lm.occ.top/docs/en/cli/sampling) and [Enrollment and retraining](https://lm.occ.top/docs/en/cli/sampling#enroll) for the full workflow.
 
 ## Package builds and automatic publication
 
@@ -210,7 +213,7 @@ npm login
 bun run build:cli
 cd dist/fpd
 npm publish --access public --tag latest
-npm trust github lmfpd --repo fyihang/dubias \
+npm trust github lmfpd --repo OCC-Top/dubias \
   --file publish-cli.yml --allow-publish --yes
 ```
 

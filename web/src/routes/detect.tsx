@@ -349,7 +349,7 @@ export default function DetectRoute() {
 
   async function saveImage() {
     if (!result) return
-    try { await exportResultImage(result, i18n); if (mounted.current) toastWithStar(t('detect.imageSaved'), t('detect.starAfterImage'), 'success') }
+    try { await exportResultImage(result, palette, i18n); if (mounted.current) toastWithStar(t('detect.imageSaved'), t('detect.starAfterImage'), 'success') }
     catch { if (mounted.current) toast.error(t('detect.imageFailed')) }
   }
 
@@ -441,7 +441,7 @@ export default function DetectRoute() {
         </div>
         <div className="fp-cli-resources">
           <span className="fp-cli-links">
-            <a href={docsHref(i18n.locale, 'cli/detect')} target="_blank" rel="noopener noreferrer" className="fp-cli-link">
+            <a href={docsHref(i18n.locale, 'cli')} target="_blank" rel="noopener noreferrer" className="fp-cli-link">
               <span className="sm:hidden">{t('detect.cliGuideShort')}</span>
               <span className="hidden sm:inline">{t('detect.cliGuide')}</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />

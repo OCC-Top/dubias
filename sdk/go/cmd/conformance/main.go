@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	lmfpd "github.com/fyihang/dubias/sdk/go"
+	lmfpd "github.com/OCC-Top/dubias/sdk/go"
 )
 
 var failures int
