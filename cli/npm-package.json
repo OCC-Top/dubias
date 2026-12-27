@@ -6,10 +6,10 @@
   "homepage": "https://lm.occ.top",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fyihang/dubias.git"
+    "url": "git+https://github.com/OCC-Top/dubias.git"
   },
   "bugs": {
-    "url": "https://github.com/fyihang/dubias/issues"
+    "url": "https://github.com/OCC-Top/dubias/issues"
   },
   "bin": {
     "fpd": "bin/fpd.js"

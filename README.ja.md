@@ -15,7 +15,7 @@
 [![Web](https://img.shields.io/badge/Web-lm.occ.top-0ea5e9)](https://lm.occ.top)
 [![Docs](https://img.shields.io/badge/Docs-lm.occ.top%2Fdocs-6366f1)](https://lm.occ.top/docs/en)
 [![Bun](https://img.shields.io/badge/Bun-1.5.0-000?logo=bun)](https://bun.sh)
-[![License](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-22c55e)](./LICENSE)
 
 [ウェブで検出](https://lm.occ.top) · [ドキュメント](https://lm.occ.top/docs/en) · [クイックスタート](#クイックスタート) · [コマンドライン](https://lm.occ.top/docs/en/cli) · [SDK](https://lm.occ.top/docs/en/sdk) · [検出の仕組み](https://lm.occ.top/docs/en/principles)
 
@@ -24,8 +24,6 @@
 ---
 
 ## Dubias とは
-
-このリポジトリは [Ikaleio/dubias](https://github.com/Ikaleio/dubias) のフォークで、[lm.occ.top](https://lm.occ.top) で公開しています。ウェブ版は解析、テレメトリ、手動アンケート、スポンサー広告を使いません。
 
 API の中継サービスやサードパーティのプロバイダーでは、案内されているモデルと実際に応答するモデルが異なることがあります。Dubias はモデルに、1 から 355 までの整数を思いつくままに約 300 個挙げてもらいます。言語モデルが「ランダム」に選ぶ数には偏りがあり、よく選ぶ値や範囲、末尾の数字にはモデルごとに一貫した傾向が見られます。Dubias はこの傾向を「指紋」としてサンプルライブラリと照合し、特徴が近い順に候補を表示します。
 
@@ -69,7 +67,7 @@ Windows で Codex CLI を使う場合は、`--codex-cli-path` で `codex.exe` �
 ```sh
 npm install lmfpd-sdk                             # TypeScript (Node.js 22+ または Bun 1.5.0+)
 cargo add lmfpd                                   # Rust
-go get github.com/fyihang/dubias/sdk/go@latest    # Go 1.23+
+go get github.com/OCC-Top/dubias/sdk/go@latest    # Go 1.23+
 pip install lmfpd                                 # Python 3.10+
 ```
 
@@ -109,13 +107,13 @@ bun run sdk:check    # 共通のテストデータで 4 言語の SDK を検証
 | [SDK](https://lm.occ.top/docs/en/sdk) | TypeScript、Rust、Go、Python でのインストール、回答の採点と API 経由の検出、参照データのキャッシュ、API |
 | [検出の仕組み](https://lm.occ.top/docs/en/principles) | プロンプトと特徴量、順位付け、信頼度の較正、トークナイザー探査 |
 | [デプロイ](https://lm.occ.top/docs/en/deployment) | Cloudflare Pages、GitHub Pages、Vercel、独自の Worker プロキシ |
-| [リファレンス](https://lm.occ.top/docs/en/reference/data) | データファイル、変更履歴、プロキシ API |
-| [開発](https://lm.occ.top/docs/en/development) | プロジェクト構成、デザイン仕様、パッケージ化とリリース |
+| [リファレンス](https://lm.occ.top/docs/en/reference/data) | データファイル、サンプルのアーカイブ、プロキシ API |
+| [開発](https://lm.occ.top/docs/en/development) | プロジェクト構成、変更前のチェック、リリース |
 
 ## 謝辞
 
-このプロジェクトは [Ikaleio/dubias](https://github.com/Ikaleio/dubias) のフォークです。アルゴリズムの着想と元データの一部を提供してくださった [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) に感謝します。
+アルゴリズムの着想と元データの一部を提供してくださった [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) に感謝します。
 
 ## ライセンス
 
-このフォークは [MITNC-1.0](./LICENSE)（`LicenseRef-MITNC-1.0`）で公開しています。上流の元の MIT 許諾表示は [`LICENSE`](./LICENSE) に残しています。
+このフォークは [MITNC-1.0](./LICENSE)（`LicenseRef-MITNC-1.0`）ライセンスで公開されています。上流の [Ikaleio/dubias](https://github.com/Ikaleio/dubias) のオリジナル部分の MIT ライセンス表記は [`LICENSE`](./LICENSE) に保持されています。

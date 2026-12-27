@@ -15,7 +15,7 @@
 [![Web](https://img.shields.io/badge/Web-lm.occ.top-0ea5e9)](https://lm.occ.top)
 [![Docs](https://img.shields.io/badge/Docs-lm.occ.top%2Fdocs-6366f1)](https://lm.occ.top/docs/)
 [![Bun](https://img.shields.io/badge/Bun-1.5.0-000?logo=bun)](https://bun.sh)
-[![License](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-22c55e)](./LICENSE)
 
 [在线检测](https://lm.occ.top) · [文档](https://lm.occ.top/docs/) · [快速开始](#快速开始) · [命令行](https://lm.occ.top/docs/cli) · [SDK](https://lm.occ.top/docs/sdk) · [原理](https://lm.occ.top/docs/principles)
 
@@ -24,8 +24,6 @@
 ---
 
 ## 简介
-
-本仓库是 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 的分支，部署在 [lm.occ.top](https://lm.occ.top)。网页不使用分析、遥测、手动问卷或赞助广告。
 
 中转站或第三方 API 声称提供某个模型，实际接入的可能是另一个。Dubias 让模型凭第一反应写出约 300 个 1 到 355 之间的整数。语言模型写“随机数”时有自己的偏好。常选哪些数、集中在哪些区间、喜欢用几结尾，都相对稳定。Dubias 把这些偏好当作数字指纹，和参考库里的模型逐一比对，按相似程度给候选模型排序。
 
@@ -69,7 +67,7 @@ Windows 下 Codex CLI 模式需用 `--codex-cli-path` 显式指定原生 `codex.
 ```sh
 npm install lmfpd-sdk                             # TypeScript（Node.js ≥ 22 / Bun ≥ 1.5.0）
 cargo add lmfpd                                   # Rust
-go get github.com/fyihang/dubias/sdk/go@latest    # Go ≥ 1.23
+go get github.com/OCC-Top/dubias/sdk/go@latest    # Go ≥ 1.23
 pip install lmfpd                                 # Python ≥ 3.10
 ```
 
@@ -109,13 +107,13 @@ bun run sdk:check    # 用共享测试数据依次检查四种语言的 SDK
 | [SDK](https://lm.occ.top/docs/sdk) | TypeScript、Rust、Go、Python 的安装、评分与在线检测、参考数据缓存、API |
 | [原理](https://lm.occ.top/docs/principles) | 挑战与特征、排名、置信度校准、分词器探测 |
 | [部署](https://lm.occ.top/docs/deployment) | Cloudflare Pages、GitHub Pages、Vercel、自建 Worker 代理 |
-| [参考](https://lm.occ.top/docs/reference/data) | 数据文件与变更记录、代理 API |
-| [开发](https://lm.occ.top/docs/development) | 项目结构、设计规范、打包与发布 |
+| [参考](https://lm.occ.top/docs/reference/data) | 数据文件与样本归档、代理 API |
+| [开发](https://lm.occ.top/docs/development) | 项目结构、提交前检查、发布 |
 
 ## 致谢
 
-本项目是 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 的分支。感谢 [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) 提供了算法思路参考和部分原始数据。
+感谢 [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) 提供了算法思路参考和部分原始数据。
 
 ## 许可证
 
-本分支以 [MITNC-1.0](./LICENSE)（`LicenseRef-MITNC-1.0`）发布。上游原始 MIT 许可声明保留在 [`LICENSE`](./LICENSE) 中。
+本分支采用 [MITNC-1.0](./LICENSE)（`LicenseRef-MITNC-1.0`）许可证。上游 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 原始部分的 MIT 许可声明保留在 [`LICENSE`](./LICENSE) 中。

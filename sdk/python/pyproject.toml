@@ -14,8 +14,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://lm.occ.top"
-Repository = "https://github.com/fyihang/dubias"
-Issues = "https://github.com/fyihang/dubias/issues"
+Repository = "https://github.com/OCC-Top/dubias"
+Issues = "https://github.com/OCC-Top/dubias/issues"
 
 [build-system]
 requires = ["hatchling>=1.27"]

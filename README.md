@@ -15,7 +15,7 @@
 [![Web](https://img.shields.io/badge/Web-lm.occ.top-0ea5e9)](https://lm.occ.top)
 [![Docs](https://img.shields.io/badge/Docs-lm.occ.top%2Fdocs-6366f1)](https://lm.occ.top/docs/en)
 [![Bun](https://img.shields.io/badge/Bun-1.5.0-000?logo=bun)](https://bun.sh)
-[![License](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-22c55e)](./LICENSE)
 
 [Web detector](https://lm.occ.top) · [Docs](https://lm.occ.top/docs/en) · [Quick start](#quick-start) · [Command line](https://lm.occ.top/docs/en/cli) · [SDK](https://lm.occ.top/docs/en/sdk) · [How it works](https://lm.occ.top/docs/en/principles)
 
@@ -24,8 +24,6 @@
 ---
 
 ## Introduction
-
-This repository is a fork of [Ikaleio/dubias](https://github.com/Ikaleio/dubias), deployed at [lm.occ.top](https://lm.occ.top). The website runs without analytics, telemetry, a manual poll, or sponsor ads.
 
 An API provider may advertise one model and route your requests to another. Dubias asks the model to list about 300 integers from 1 to 355, picking whatever comes to mind. Even when asked to choose at random, each model tends to favor certain numbers, ranges, and final digits. Dubias compares that pattern with the fingerprints in its reference library and ranks the closest matches.
 
@@ -69,7 +67,7 @@ All four SDKs let you score existing replies or run a check against an API.
 ```sh
 npm install lmfpd-sdk                             # TypeScript (Node.js 22+ or Bun 1.5.0+)
 cargo add lmfpd                                   # Rust
-go get github.com/fyihang/dubias/sdk/go@latest    # Go 1.23+
+go get github.com/OCC-Top/dubias/sdk/go@latest    # Go 1.23+
 pip install lmfpd                                 # Python 3.10+
 ```
 
@@ -109,13 +107,13 @@ Read the [full documentation](https://lm.occ.top/docs/en) or browse the [source 
 | [SDK](https://lm.occ.top/docs/en/sdk) | Installing the TypeScript, Rust, Go, and Python SDKs, scoring and live detection, reference data caching, API |
 | [How it works](https://lm.occ.top/docs/en/principles) | Challenges and features, ranking, confidence calibration, the tokenizer probe |
 | [Deployment](https://lm.occ.top/docs/en/deployment) | Cloudflare Pages, GitHub Pages, Vercel, a self-deployed Worker proxy |
-| [Reference](https://lm.occ.top/docs/en/reference/data) | Data files and change log, proxy API |
-| [Development](https://lm.occ.top/docs/en/development) | Project structure, design spec, packaging and release |
+| [Reference](https://lm.occ.top/docs/en/reference/data) | Data files and sample archives, proxy API |
+| [Development](https://lm.occ.top/docs/en/development) | Project structure, checks, and releases |
 
 ## Acknowledgements
 
-This project is a fork of [Ikaleio/dubias](https://github.com/Ikaleio/dubias). Thanks to [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) for the algorithmic ideas and part of the original data.
+Thanks to [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) for the algorithmic ideas and part of the original data.
 
 ## License
 
-This fork is licensed under [MITNC-1.0](./LICENSE) (`LicenseRef-MITNC-1.0`). The original upstream MIT notice is preserved in [`LICENSE`](./LICENSE).
+This fork is licensed under [MITNC-1.0](./LICENSE) (`LicenseRef-MITNC-1.0`). The original upstream [Ikaleio/dubias](https://github.com/Ikaleio/dubias) MIT notice is preserved in [`LICENSE`](./LICENSE).
