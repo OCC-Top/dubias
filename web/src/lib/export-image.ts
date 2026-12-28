@@ -53,7 +53,7 @@ export async function exportResultImage(result: Analysis, palette: string[] | nu
 
   ctx.drawImage(avatar, PAD, PAD, BRAND, BRAND)
   text(i18n.t('app.name'), PAD + 80, PAD + 26, font(28, 500, cssVar('--font-brand-title')), fg)
-  text('by Ikaleio', PAD + 80, PAD + 57, font(24, 400, cssVar('--font-brand-byline')), muted)
+  text('OCC Version', PAD + 80, PAD + 57, font(24, 400, cssVar('--font-brand-byline')), muted)
   text('lm.occ.top', RIGHT, PAD + 42, font(28, 600), fg, 'right')
 
   if (palette) {

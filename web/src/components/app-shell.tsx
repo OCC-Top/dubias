@@ -163,11 +163,11 @@ export function AppShell({ detect }: { detect: ReactNode }) {
                 </NavLink>
                 <a
                   className="fp-brand-byline relative hover:underline underline-offset-2"
-                  href="https://ikale.io/?utm_source=dubias&utm_medium=referral&utm_campaign=byline"
+                  href="https://occ.top/posts/dubias-occ-version/"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
-                  by Ikaleio
+                  OCC Version
                 </a>
               </span>
             </div>
